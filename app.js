@@ -1,7 +1,6 @@
 (() => {
   "use strict";
 
-  const STORAGE_KEY = "shubham_ai_studio_v2";
   const MOODS = [
     { id: "pop", label: "Pop Day" },
     { id: "cyber", label: "Cyber Neon" },
@@ -18,7 +17,7 @@
   ];
 
   // ================= STATE =================
-  let data = loadPortfolioData();
+  const data = window.PORTFOLIO_DATA;
   let currentMoodIdx = 0;
   let soundEnabled = true;
   let activeSectionId = null;
@@ -33,37 +32,7 @@
   const modalKicker = document.getElementById("modalKicker");
   const modalTitle = document.getElementById("modalTitle");
   const modalBody = document.getElementById("modalBody");
-  const customizerBackdrop = document.getElementById("customizerBackdrop");
-  const customizerBody = document.getElementById("customizerBody");
   const toastEl = document.getElementById("toast");
-
-  // ================= DATA LOADING =================
-  function clone(obj) {
-    return JSON.parse(JSON.stringify(obj));
-  }
-
-  function loadPortfolioData() {
-    const base = clone(window.PORTFOLIO_DATA);
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (!saved) return base;
-      const parsed = JSON.parse(saved);
-      return {
-        ...base,
-        ...parsed,
-        profile: {
-          ...base.profile,
-          ...(parsed.profile || {}),
-          socials: {
-            ...base.profile.socials,
-            ...((parsed.profile && parsed.profile.socials) || {})
-          }
-        }
-      };
-    } catch {
-      return base;
-    }
-  }
 
   function syncHeaderProfile() {
     const p = data.profile;
@@ -410,8 +379,7 @@
     if (tag === "INPUT" || tag === "TEXTAREA") return;
 
     if (e.key === "Escape") {
-      if (!customizerBackdrop.hidden) customizerBackdrop.hidden = true;
-      else if (!modalBackdrop.hidden) closeModal();
+      if (!modalBackdrop.hidden) closeModal();
       return;
     }
     if (!modalBackdrop.hidden) {
@@ -1029,120 +997,6 @@
     `);
     win.document.close();
   }
-
-  // ================= LIVE PROFILE CUSTOMIZER =================
-  function openCustomizer() {
-    const p = data.profile;
-    customizerBody.innerHTML = `
-      <p style="font-size:0.88rem; color:var(--ink-soft);">
-        Edit your info below to personalize this studio live! Changes save in your browser, and you can download an updated <code>profile-data.js</code> file to keep permanently.
-      </p>
-      <form id="customizerForm" style="display:grid; gap:12px;">
-        <div class="contact-grid">
-          <div class="field-group">
-            <label for="fName">Your Full Name</label>
-            <input id="fName" type="text" value="${esc(p.name)}" required />
-          </div>
-          <div class="field-group">
-            <label for="fRole">Role Title</label>
-            <input id="fRole" type="text" value="${esc(p.role)}" required />
-          </div>
-          <div class="field-group">
-            <label for="fAvail">Availability Badge</label>
-            <input id="fAvail" type="text" value="${esc(p.availability)}" />
-          </div>
-          <div class="field-group">
-            <label for="fLoc">Location</label>
-            <input id="fLoc" type="text" value="${esc(p.location)}" />
-          </div>
-          <div class="field-group">
-            <label for="fEmail">Email</label>
-            <input id="fEmail" type="email" value="${esc(p.email)}" />
-          </div>
-          <div class="field-group">
-            <label for="fGithub">GitHub URL</label>
-            <input id="fGithub" type="url" value="${esc(p.socials.github)}" />
-          </div>
-          <div class="field-group">
-            <label for="fLinkedin">LinkedIn URL</label>
-            <input id="fLinkedin" type="url" value="${esc(p.socials.linkedin)}" />
-          </div>
-          <div class="field-group">
-            <label for="fKaggle">Kaggle URL</label>
-            <input id="fKaggle" type="url" value="${esc(p.socials.kaggle)}" />
-          </div>
-        </div>
-        <div class="field-group">
-          <label for="fTagline">Hero Tagline</label>
-          <input id="fTagline" type="text" value="${esc(p.tagline)}" />
-        </div>
-        <div class="field-group">
-          <label for="fStory">About Me Story</label>
-          <textarea id="fStory" rows="3">${esc(p.aboutStory)}</textarea>
-        </div>
-        <div class="filter-bar">
-          <button class="pop-btn" type="submit">💾 Save &amp; Apply Live</button>
-          <button class="pop-btn blue" type="button" id="downloadDataBtn">⬇️ Download profile-data.js</button>
-          <button class="pop-btn secondary" type="button" id="resetDataBtn">↺ Reset to Default</button>
-        </div>
-      </form>
-    `;
-
-    document.getElementById("customizerForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      applyCustomizerInputs();
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-      syncHeaderProfile();
-      customizerBackdrop.hidden = true;
-      spawnConfetti();
-      playOpenChime();
-      showToast("Studio personalized!");
-    });
-
-    document.getElementById("downloadDataBtn").addEventListener("click", () => {
-      applyCustomizerInputs();
-      const fileContent = `window.PORTFOLIO_DATA = ${JSON.stringify(data, null, 2)};\n`;
-      const blob = new Blob([fileContent], { type: "application/javascript" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "profile-data.js";
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast("Downloaded profile-data.js!");
-    });
-
-    document.getElementById("resetDataBtn").addEventListener("click", () => {
-      localStorage.removeItem(STORAGE_KEY);
-      data = clone(window.PORTFOLIO_DATA);
-      syncHeaderProfile();
-      openCustomizer();
-      showToast("Reset to default template.");
-    });
-
-    customizerBackdrop.hidden = false;
-  }
-
-  function applyCustomizerInputs() {
-    data.profile.name = document.getElementById("fName").value.trim() || data.profile.name;
-    data.profile.role = document.getElementById("fRole").value.trim() || data.profile.role;
-    data.profile.availability = document.getElementById("fAvail").value.trim();
-    data.profile.location = document.getElementById("fLoc").value.trim();
-    data.profile.email = document.getElementById("fEmail").value.trim();
-    data.profile.tagline = document.getElementById("fTagline").value.trim();
-    data.profile.aboutStory = document.getElementById("fStory").value.trim();
-    data.profile.socials.github = document.getElementById("fGithub").value.trim();
-    data.profile.socials.linkedin = document.getElementById("fLinkedin").value.trim();
-    data.profile.socials.kaggle = document.getElementById("fKaggle").value.trim();
-  }
-
-  document.getElementById("customizeBtn").addEventListener("click", openCustomizer);
-  document.getElementById("closeCustomizerBtn").addEventListener("click", () => {
-    customizerBackdrop.hidden = true;
-  });
-  customizerBackdrop.addEventListener("click", (e) => {
-    if (e.target === customizerBackdrop) customizerBackdrop.hidden = true;
-  });
 
   // ================= INIT =================
   syncHeaderProfile();
