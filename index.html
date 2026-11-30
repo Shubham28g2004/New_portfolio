@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shubham Gandhi — Interactive AI/ML Creative Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-mood="pop">
+  <!-- Soft Vibrant Background -->
+  <div class="bg-mesh" aria-hidden="true">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+  <canvas id="fxCanvas" aria-hidden="true"></canvas>
+
+  <!-- Clean Top Header -->
+  <header class="hud-bar">
+    <div class="hud-left">
+      <div class="brand-pill">
+        <span class="brand-avatar" id="hudInitials">SG</span>
+        <div class="brand-meta">
+          <strong id="hudName">Shubham Gandhi</strong>
+          <span id="hudRole">AI / ML Engineer · B.Tech CSE (2027)</span>
+        </div>
+      </div>
+      <div class="status-pill" id="hudStatus">
+        <span class="pulse-dot"></span>
+        <span id="hudAvailability">Open to AI/ML Roles</span>
+      </div>
+    </div>
+
+    <div class="hud-actions">
+      <button class="hud-btn hud-btn-recruiter" id="quickViewBtn" title="Switch between Interactive Studio and Full Scrollable View">
+        <span class="btn-icon">⚡</span>
+        <span class="btn-text" id="quickViewLabel">Recruiter Quick View</span>
+      </button>
+      <button class="hud-btn" id="topResumeBtn" title="Open Printable Resume">
+        <span class="btn-icon">📄</span>
+        <span class="btn-text">Resume</span>
+      </button>
+      <button class="hud-btn" id="moodBtn" title="Switch Color Mood">
+        <span class="btn-icon">🎨</span>
+        <span class="btn-text" id="moodLabel">Pop Day</span>
+      </button>
+      <button class="hud-btn" id="soundBtn" title="Toggle Sound Effects" aria-pressed="true">
+        <span class="btn-icon" id="soundIcon">🔊</span>
+      </button>
+      <button class="hud-btn hud-btn-accent" id="customizeBtn" title="Edit Your Info">
+        <span class="btn-icon">✨</span>
+        <span class="btn-text">Edit</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="studio-viewport">
+    <!-- Clear, Friendly Intro -->
+    <section class="studio-intro">
+      <h1 class="intro-title">
+        Hi, I'm <span class="gradient-text" id="heroName">Shubham Gandhi</span> 👋
+      </h1>
+      <p class="intro-subtitle" id="heroTagline">
+        Building, evaluating, and deploying ML classification pipelines &amp; RAG-based LLM systems in Python — turning applied AI ideas into production.
+      </p>
+      <div class="hero-cta-row">
+        <button class="cta-pill cta-primary" data-section="projects">🚀 See My 4 AI Projects</button>
+        <button class="cta-pill cta-secondary" id="heroQuickViewBtn">⚡ View Everything on One Page</button>
+        <button class="cta-pill cta-mint" data-section="contact">📬 Contact &amp; Resume</button>
+      </div>
+    </section>
+
+    <!-- ================= MODE A: SPACIOUS INTERACTIVE STUDIO ================= -->
+    <div id="interactiveStage">
+      <!-- Desktop / Tablet Spacious 3D Studio Room -->
+      <div class="studio-perspective">
+        <div class="studio-room" id="studioRoom">
+          <div class="room-back-wall">
+            <div class="wall-led-strip"></div>
+
+            <!-- Wall Neon Sign -->
+            <div class="neon-sign" aria-hidden="true">
+              <span>SHUBHAM'S AI STUDIO</span>
+            </div>
+
+            <!-- Wall Light Switch -->
+            <button
+              class="wall-switch"
+              id="wallSwitchBtn"
+              aria-label="Toggle studio color mood"
+              title="Change room colors!"
+            >
+              <span class="switch-plate">
+                <span class="switch-toggle"></span>
+              </span>
+              <span class="switch-caption">MOOD</span>
+            </button>
+
+            <!-- Station 5 (Top Right): Bookshelf & Trophy -->
+            <button
+              class="studio-obj obj-bookshelf"
+              data-section="achievements"
+              aria-label="Open Certifications and Wins"
+            >
+              <div class="shelf-unit">
+                <div class="shelf-row shelf-top">
+                  <div class="trophy">🏆</div>
+                  <div class="cert-frame"><span>NPTEL</span></div>
+                </div>
+                <div class="shelf-plank"></div>
+                <div class="shelf-row shelf-bottom">
+                  <span class="book b1"></span>
+                  <span class="book b2"></span>
+                  <span class="book b3"></span>
+                  <span class="book b4"></span>
+                </div>
+                <div class="shelf-plank"></div>
+              </div>
+              <span class="obj-label" style="--lbl-bg:#6BCB77;">🏆 Certs &amp; Awards</span>
+            </button>
+          </div>
+
+          <div class="room-floor">
+            <div class="floor-grid"></div>
+            <div class="studio-rug"></div>
+          </div>
+
+          <!-- Station 2 (Left Pedestal): Skills Hologram Cube -->
+          <button
+            class="studio-obj obj-neural"
+            data-section="skills"
+            aria-label="Open Skills and Tech Stack"
+          >
+            <div class="neural-stand">
+              <div class="holo-cube">
+                <div class="cube-face front">AI</div>
+                <div class="cube-face back">ML</div>
+                <div class="cube-face right">PY</div>
+                <div class="cube-face left">RAG</div>
+                <div class="cube-face top">⚡</div>
+                <div class="cube-face bottom"></div>
+              </div>
+              <div class="holo-ring"></div>
+              <div class="stand-pillar"></div>
+            </div>
+            <span class="obj-label" style="--lbl-bg:#9B5DE5; --lbl-fg:#fff;">🧊 Skills</span>
+          </button>
+
+          <!-- Centerpiece Desk (Only 2 Well-Spaced Stations!) -->
+          <div class="studio-desk">
+            <div class="desk-top"></div>
+            <div class="desk-front">
+              <div class="desk-drawer"><span></span></div>
+              <div class="desk-drawer"><span></span></div>
+            </div>
+            <div class="desk-legs">
+              <span></span>
+              <span></span>
+            </div>
+
+            <!-- Station 3 (Left side of desk): Notebook & Coffee -->
+            <button
+              class="studio-obj obj-notebook"
+              data-section="about"
+              aria-label="Open About Me and Education"
+            >
+              <div class="desk-journal-group">
+                <div class="coffee-mug">
+                  <div class="steam"><span></span><span></span></div>
+                  <div class="mug-body"></div>
+                  <div class="mug-handle"></div>
+                </div>
+                <div class="notebook">
+                  <div class="spiral-rings"><i></i><i></i><i></i></div>
+                  <div class="notebook-cover">
+                    <span class="nb-title">ABOUT</span>
+                  </div>
+                </div>
+              </div>
+              <span class="obj-label" style="--lbl-bg:#FFD93D;">📓 About Me</span>
+            </button>
+
+            <!-- Station 1 (Center-right of desk): AI Workstation Monitor -->
+            <button
+              class="studio-obj obj-monitor"
+              data-section="projects"
+              aria-label="Open AI and ML Projects"
+            >
+              <div class="workstation">
+                <div class="monitor monitor-main">
+                  <div class="screen">
+                    <div class="screen-header">
+                      <i></i><i></i><i></i>
+                      <span>contexta_rag.py</span>
+                    </div>
+                    <div class="screen-code">
+                      <span class="c-line w70"></span>
+                      <span class="c-line w50 pink"></span>
+                      <span class="c-line w85 cyan"></span>
+                    </div>
+                    <div class="screen-chart">
+                      <svg viewBox="0 0 100 32" class="loss-svg" aria-hidden="true">
+                        <path
+                          d="M2,6 Q28,9 46,19 T98,28"
+                          fill="none"
+                          stroke="#6BCB77"
+                          stroke-width="3.5"
+                          stroke-linecap="round"
+                        />
+                        <circle cx="98" cy="28" r="3.5" fill="#FFD93D" />
+                      </svg>
+                    </div>
+                  </div>
+                  <div class="monitor-stand"></div>
+                </div>
+                <div class="rgb-keyboard">
+                  <span></span><span></span><span></span><span></span>
+                </div>
+              </div>
+              <span class="obj-label" style="--lbl-bg:#FF6B6B; --lbl-fg:#fff;">🖥️ 4 AI Projects</span>
+            </button>
+          </div>
+
+          <!-- Station 6 (Right Pedestal): Contact Ping Pod -->
+          <button
+            class="studio-obj obj-contact"
+            data-section="contact"
+            aria-label="Open Contact and Resume"
+          >
+            <div class="ping-pod">
+              <div class="pod-antenna"><span class="pod-ping"></span></div>
+              <div class="pod-body">
+                <span class="pod-face">✉️</span>
+              </div>
+              <div class="pod-stand"></div>
+            </div>
+            <span class="obj-label" style="--lbl-bg:#4D96FF; --lbl-fg:#fff;">📬 Contact</span>
+          </button>
+
+          <!-- Station 4 (Far Right Floor): Retro AI Arcade -->
+          <button
+            class="studio-obj obj-arcade"
+            data-section="ailab"
+            aria-label="Open Playable AI Mini-Lab"
+          >
+            <div class="arcade-body">
+              <div class="arcade-marquee">AI GAME</div>
+              <div class="arcade-screen">
+                <div class="arcade-sprite">🤖</div>
+                <div class="arcade-prompt">PLAY</div>
+              </div>
+              <div class="arcade-controls">
+                <span class="joystick"></span>
+                <span class="arc-btn ab1"></span>
+                <span class="arc-btn ab2"></span>
+              </div>
+              <div class="arcade-base"></div>
+            </div>
+            <span class="obj-label" style="--lbl-bg:#F15BB5; --lbl-fg:#fff;">🕹️ Play AI Lab</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Kid-Simple Big Colorful Explorer Cards (Always Visible Below Studio & Primary on Mobile) -->
+      <section class="explorer-section" aria-label="Explore portfolio sections">
+        <div class="explorer-heading">
+          <span>Tap any colorful card (or click an object in the studio above)</span>
+        </div>
+        <div class="explorer-grid">
+          <button class="explore-card" data-section="projects" style="--card-bg:#FFE3E3; --card-accent:#FF6B6B;">
+            <span class="explore-icon">🖥️</span>
+            <div class="explore-text">
+              <strong>AI &amp; ML Projects</strong>
+              <span>Contexta RAG, Placement, Cardiac &amp; AQI</span>
+            </div>
+            <span class="explore-arrow">→</span>
+          </button>
+
+          <button class="explore-card" data-section="skills" style="--card-bg:#F3E8FF; --card-accent:#9B5DE5;">
+            <span class="explore-icon">🧊</span>
+            <div class="explore-text">
+              <strong>Skills &amp; Tools</strong>
+              <span>Python, Scikit-learn, ChromaDB, FastAPI</span>
+            </div>
+            <span class="explore-arrow">→</span>
+          </button>
+
+          <button class="explore-card" data-section="about" style="--card-bg:#FFF9DB; --card-accent:#FFD93D;">
+            <span class="explore-icon">📓</span>
+            <div class="explore-text">
+              <strong>About &amp; Education</strong>
+              <span>B.Tech CSE (2027) · Applied AI Focus</span>
+            </div>
+            <span class="explore-arrow">→</span>
+          </button>
+
+          <button class="explore-card" data-section="achievements" style="--card-bg:#DCFCE7; --card-accent:#6BCB77;">
+            <span class="explore-icon">🏆</span>
+            <div class="explore-text">
+              <strong>Certs &amp; Hackathon</strong>
+              <span>NPTEL, Reliance Skill India, TenzorX, Google</span>
+            </div>
+            <span class="explore-arrow">→</span>
+          </button>
+
+          <button class="explore-card" data-section="ailab" style="--card-bg:#FCE7F3; --card-accent:#F15BB5;">
+            <span class="explore-icon">🕹️</span>
+            <div class="explore-text">
+              <strong>Playable AI Mini-Lab</strong>
+              <span>Try live 2D k-NN &amp; Minimax AI games</span>
+            </div>
+            <span class="explore-arrow">→</span>
+          </button>
+
+          <button class="explore-card" data-section="contact" style="--card-bg:#DBEAFE; --card-accent:#4D96FF;">
+            <span class="explore-icon">📬</span>
+            <div class="explore-text">
+              <strong>Contact &amp; Resume</strong>
+              <span>Email, GitHub, LinkedIn &amp; Printable CV</span>
+            </div>
+            <span class="explore-arrow">→</span>
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================= MODE B: RECRUITER ALL-IN-ONE SCROLL VIEW ================= -->
+    <section id="recruiterView" class="recruiter-view" hidden>
+      <!-- Dynamically rendered clean single-page recruiter view -->
+    </section>
+  </main>
+
+  <!-- Spacious Interactive Modal Stage -->
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <section
+      class="studio-modal"
+      id="studioModal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modalTitle"
+    >
+      <div class="modal-topbar" id="modalTopbar">
+        <div class="modal-title-wrap">
+          <span class="modal-icon" id="modalIcon">🖥️</span>
+          <div>
+            <span class="modal-kicker" id="modalKicker">STUDIO STATION</span>
+            <h2 id="modalTitle">Projects</h2>
+          </div>
+        </div>
+        <div class="modal-nav-controls">
+          <button class="modal-circle-btn" id="prevSectionBtn" title="Previous">←</button>
+          <button class="modal-circle-btn" id="nextSectionBtn" title="Next">→</button>
+          <button class="modal-circle-btn modal-close-btn" id="closeModalBtn" title="Close (Esc)">✕</button>
+        </div>
+      </div>
+
+      <div class="modal-body" id="modalBody"></div>
+    </section>
+  </div>
+
+  <!-- Live Customize Profile Drawer -->
+  <div class="modal-backdrop" id="customizerBackdrop" hidden>
+    <section class="studio-modal customizer-modal" role="dialog" aria-modal="true" aria-labelledby="custTitle">
+      <div class="modal-topbar" style="background: linear-gradient(135deg, #9B5DE5, #F15BB5);">
+        <div class="modal-title-wrap">
+          <span class="modal-icon">✨</span>
+          <div>
+            <span class="modal-kicker">LIVE EDITOR</span>
+            <h2 id="custTitle">Edit Your Portfolio</h2>
+          </div>
+        </div>
+        <button class="modal-circle-btn modal-close-btn" id="closeCustomizerBtn" title="Close">✕</button>
+      </div>
+      <div class="modal-body" id="customizerBody"></div>
+    </section>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="profile-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
